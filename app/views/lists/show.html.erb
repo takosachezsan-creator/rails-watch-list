@@ -1,0 +1,24 @@
+<div class="container mt-5">
+  <h1><%= @list.name %></h1>
+  <hr>
+  <div class="row">
+    <% @list.movies.each do |movie| %>
+      <% bookmark = Bookmark.find_by(list: @list, movie: movie) %>
+      <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="card shadow-sm">
+          <img src="<%= movie.poster_url %>" class="card-img-top" alt="<%= movie.title %>">
+          <div class="card-body">
+            <h5 class="card-title"><%= movie.title %> <span class="text-muted">• <%= movie.rating %> <i class="fas fa-star text-warning"></i></span></h5>
+            <p class="card-text"><%= movie.overview %></p>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted"><i class="fas fa-quote-left"></i> <%= bookmark.comment %></small>
+              <%= link_to "Delete", bookmark_path(bookmark), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-danger" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <%= link_to "Add a movie", new_list_bookmark_path(@list), class: "btn btn-flat" %>
+  <%= link_to "Back to lists", lists_path, class: "btn btn-light" %>
+</div>

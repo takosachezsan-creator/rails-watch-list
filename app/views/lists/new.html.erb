@@ -1,0 +1,17 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+      <div class="bg-white p-4 shadow-sm rounded">
+        <h1 class="mb-4">New Watchlist</h1>
+
+        <%= simple_form_for @list do |f| %>
+          <%= f.input :name, placeholder: "e.g. Drama, Comedy, 2024 Picks", label: "List Name" %>
+          <div class="d-flex mt-4">
+            <%= f.submit "Save List", class: "btn btn-primary w-100 me-2" %>
+            <%= link_to "Cancel", lists_path, class: "btn btn-outline-secondary w-100" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
